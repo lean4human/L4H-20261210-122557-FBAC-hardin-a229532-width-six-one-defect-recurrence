@@ -24,6 +24,30 @@
           "value": "这条递推式用固定数量的先前项计算宽六条带的单缺陷着色数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first recurrence case is t=0 at index twenty. Its earlier arguments are nineteen through two. Fin 5 and successive row pairs implement the two open coordinate boundaries.",
+        "correspondence": {
+          "conclusion": "The proposition asserts the signed equality of the current integer-cast count to the sum of the eighteen earlier counts with Hardin’s coefficients.",
+          "correspondence": "The target builds the finite bond sets and count directly, orders the cells by the lifted row-major index and writes n as t+20 for every natural t.",
+          "definitions": "The domain is an n-by-six array over three values with open horizontal and crossed-diagonal bonds, equality of endpoint colours as defect, and row-major ordered introduction of colours.",
+          "hypotheses": "The index is at least twenty and the literal counts in the formula are defined using exactly one defect and the canonical order. There are no further conditions.",
+          "reviewer": "site-review-3J9vuNnVIhUyc_QeQvHXHH2OV_M-Ko0LTcm44glR3OA",
+          "scope": "The review covers the cited width-six, exactly-one-defect formula only. Recurrence minimality, other widths, other budgets and related generating functions are outside this target.",
+          "source_statement": "The frozen README transcribes the A229532 NAME definition and poses the single empirical FORMULA identity as a positive proposition at every index n > 19. OFFSET starts the sequence at one."
+        },
+        "dependencies": "The target imports Mathlib. The archival proof is separately credited and cited. The comparison of the frozen target and pinned result is textual, with elaboration and verification assigned to the service and repository CI.",
+        "domains": "Rows and columns are finite index types, not cyclic coordinates. Colours are finite palette values. The recurrence variable is natural after the shift, and arithmetic in the equality is over integers.",
+        "evidence": {
+          "audit_sha256": "d14fcd0b410f5b9f6a475bb4301bbce3bc7e150a294061e5f4ae311d94491720",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36533514b2af6d77ada8ce799135b0b25a85157b59ba6603b31994c85e20ddab"
+        },
+        "nonvacuity": "The frozen equality has a nonempty domain of recurrence indices and no conditional hypothesis. Qualifying arrays also exist in-range, for example column-parity colourings with the first two cells adjusted as specified in the exact-count audit.",
+        "preparer": "site-publication-af536e095487cd0669493ea594e484916bc1aeca",
+        "reviewer": "site-review-3J9vuNnVIhUyc_QeQvHXHH2OV_M-Ko0LTcm44glR3OA",
+        "source_sha256": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37",
+        "target_digest": "7f7633f6e836b6ab4a85342b404435ba2808ee2f5c485d71b11a6fc6ea3faf9e"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "af536e095487cd0669493ea594e484916bc1aeca",
         "sha256": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f7633f6e836b6ab4a85342b404435ba2808ee2f5c485d71b11a6fc6ea3faf9e"
     }
   }
