@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122557-FBAC-hardin-a229532-width-six-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the row-major canonical colourings of the $n\\times 6$ strip described below with exactly one defect. Does Hardin’s empirical recurrence hold in $\\mathbb{Z}$ for every integer $n\\ge 20$?\n\n$$\n\\begin{aligned}\na(n) &= 36a(n-1) -436a(n-2) +1854a(n-3) +340a(n-4) \\\\\n&\\quad -19128a(n-5) +23849a(n-6) +56184a(n-7) -108224a(n-8) \\\\\n&\\quad -40816a(n-9) +160400a(n-10) -34136a(n-11) -83203a(n-12) \\\\\n&\\quad +42628a(n-13) +6468a(n-14) -6334a(n-15) +204a(n-16) \\\\\n&\\quad +240a(n-17) -25a(n-18).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229532 recurrence for width-six three-colourings with one defect",
+          "value": "The recurrence gives a fixed-length computation for the exact one-defect counting sequence on width-six strips."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 为下述 $n\\times 6$ 条带中恰有一个缺陷且满足按行优先规范的着色数。Hardin 给出的经验递推式是否对每个整数 $n\\ge 20$ 都在 $\\mathbb{Z}$ 中成立？\n\n$$\n\\begin{aligned}\na(n) &= 36a(n-1) -436a(n-2) +1854a(n-3) +340a(n-4) \\\\\n&\\quad -19128a(n-5) +23849a(n-6) +56184a(n-7) -108224a(n-8) \\\\\n&\\quad -40816a(n-9) +160400a(n-10) -34136a(n-11) -83203a(n-12) \\\\\n&\\quad +42628a(n-13) +6468a(n-14) -6334a(n-15) +204a(n-16) \\\\\n&\\quad +240a(n-17) -25a(n-18).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229532 递推式：宽度为六的单缺陷三着色",
+          "value": "这条递推式用固定数量的先前项计算宽六条带的单缺陷着色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229532, FORMULA (%F), the “Empirical” recurrence for n > 19. NAME (%N) defines the count and OFFSET (%O) is 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry gives the recurrence as empirical. TrureTuring establishes it at every registered index in the cited Lean theorem.",
+        "revision": "af536e095487cd0669493ea594e484916bc1aeca",
+        "sha256": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37"
+      },
+      "state": "preparing",
+      "target_digest": "7f7633f6e836b6ab4a85342b404435ba2808ee2f5c485d71b11a6fc6ea3faf9e"
+    }
+  }
 }
