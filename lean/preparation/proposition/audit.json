@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean defines the auxiliary count at zero too. At n = 20 the smallest recurrence argument is two, so the extra empty array domain is unused.",
+      "clause": "array-domain",
+      "conclusion": "Finset.univ enumerates each array once before the one-defect and canonical predicates are applied.",
+      "definitions": "The product Fin n × Fin 6 corresponds to 0 ≤ i < n and 0 ≤ j < 6 in that order. Fin 3 is the palette with values 0, 1 and 2.",
+      "dependencies": "Mathlib supplies Fin, finite products, finite function spaces and the universal finset. The source definition is OEIS A229532 NAME and OFFSET.",
+      "hypotheses": "The recurrence only refers to positive row counts. The palette restricts cell values and requires no separate assertion that all colours occur.",
+      "nonvacuity": "For each positive row count, assigning zero to every cell gives an element of the unfiltered finite domain.",
+      "quantifiers": "The array count is defined for each positive row count. For each such count the domain contains all assignments on the two finite coordinate ranges.",
+      "scope_and_credit": "R. H. Hardin specifies width six, a positive starting index and entries from zero through two in the 2013 OEIS record.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column is reached by j+1 at j=4. A last row has no successor, and a strip of one row has only its five horizontal edges.",
+      "clause": "open-horizontal-and-crossed-diagonal-bonds",
+      "conclusion": "This enumerates precisely the horizontal, diagonal and antidiagonal edges. Same-column vertical edges and periodic boundary edges are absent.",
+      "definitions": "The within-row set is the adjacent-column image of Fin 5. The between-row set is the reversed adjacent-column image and its swapped image.",
+      "dependencies": "The recursive row-list tail uses the between set only for successive rows. The first and subsequent row contributions use the horizontal set.",
+      "hypotheses": "Both endpoints must lie in the strip. A Fin 5 column yields the valid pair j and j+1, and the list tail visits only successive rows.",
+      "nonvacuity": "At each row the horizontal set includes the bond from column zero to column one. Two rows also have both orientations at these columns.",
+      "quantifiers": "Each horizontal edge occurs once per row and each orientation of crossing diagonal occurs once per adjacent row pair, for columns j from zero through four.",
+      "scope_and_credit": "Hardin specifies the three bond types in the NAME line. The pinned problem archive spells out the endpoint conventions in lines 31 through 37.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty bond set contributes zero and the final row only has its within-row contribution. Opposite cross-diagonals are distinct edges.",
+      "clause": "monochromatic-defect",
+      "conclusion": "The filtered set cardinality counts every monochromatic selected bond once and excludes each bond whose endpoint values differ.",
+      "definitions": "The same array row is used for both endpoints of a horizontal edge. For a diagonal edge, r and t are successive rows.",
+      "dependencies": "The equality is equality of values in Fin 3. The finite filter and cardinality are Mathlib operations on the explicitly defined bond set.",
+      "hypotheses": "A bond is tested only after it is selected by the finite geometry. Equality of endpoint values supplies the entire defect predicate.",
+      "nonvacuity": "At an all-zero row, all five horizontal bonds pass the endpoint equality test. The alternating row 0,1,0,1,0,1 contributes zero.",
+      "quantifiers": "The endpoint-colour equality is tested for each bond in the within-row or between-row finite set.",
+      "scope_and_credit": "The archive explains the meaning of a mistake in Hardin’s NAME line as a bond with equal endpoint colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arrays with zero defects or two or more defects are excluded. With a single row only the five horizontal bonds enter the sum.",
+      "clause": "exactly-one-and-literal-count",
+      "conclusion": "Equality to one enforces one defect exactly. The target counts qualifying canonical arrays themselves, without counting a chosen defect or adding weights.",
+      "definitions": "List.ofFn lists rows in increasing row index. The defect sum adds each within-row term once and each adjacent-row term once, and Finset.card counts the retained arrays.",
+      "dependencies": "The proof obligation uses the literal finite filter, the row-list recursion and the canonical predicate. The upstream theorem is an answer to the obligation.",
+      "hypotheses": "The allowed three bond families, their equal-endpoint rule and the canonical predicate determine which arrays are counted.",
+      "nonvacuity": "For n ≥ 2 set even columns to colour 2 and odd columns to colour 0, then set cells (0,0) and (0,1) to colours 0 and 1 respectively. Exactly the bond (0,0)-(1,1) is monochromatic, and the first three cells introduce the colours in order.",
+      "quantifiers": "The count scans every array on the finite cell domain and retains precisely the arrays satisfying the conjunction of the defect and canonical conditions.",
+      "scope_and_credit": "The exactly-one qualification is present in Hardin’s OEIS NAME. A229634 has a separate two-defect specification on a width-five strip.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a nonempty array must have colour zero. A smaller required colour can appear in an earlier row or in an earlier column of the same row.",
+      "clause": "canonical-row-major-order",
+      "conclusion": "The predicate expresses exactly the ordered introduction of colours 0, 1 and 2. It does not add a requirement to use every palette value.",
+      "definitions": "The predicate is instantiated on Fin n × Fin 6 with the order lifted by finProdFinEquiv, whose row-major rank on that product is 6i+j.",
+      "dependencies": "The lifted order from Mathlib gives the cell order and Fin 3 gives the strict colour order. Target.count invokes the predicate with that lifted order.",
+      "hypotheses": "First occurrences are read left to right within a row, then from earlier rows to later rows. The earlier-occurrence requirement applies to each smaller value.",
+      "nonvacuity": "The canonical predicate accepts the all-zero array, and a first row beginning 0,1,2 establishes all three first occurrences for any later cells.",
+      "quantifiers": "For every cell and every smaller palette value there must exist an earlier cell at which that value occurs.",
+      "scope_and_credit": "The row-major introduction condition is from Hardin’s NAME line. Its explicit earlier-cell formulation is recorded in the fixed problem archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n=20 is t=0 and uses positive arguments from nineteen down to two. Values at n<20 are outside this recurrence claim.",
+      "clause": "all-admissible-indices",
+      "conclusion": "The target asserts the identity for the complete source range. The threshold conversion neither strengthens nor weakens the source conjecture.",
+      "definitions": "The left side is the integer cast of the count at t+20. A lag r on the right is t+(20-r), with r between one and eighteen.",
+      "dependencies": "The domain translation uses elementary integer-to-natural reindexing. The pinned proof treats the first equation at t=0 with its separate scalar certificate.",
+      "hypotheses": "The original source says n > 19. On integer indices this is equivalent to n ≥ 20, and there are no other hypotheses on the recurrence index.",
+      "nonvacuity": "The shifted quantifier contains t=0, which yields the first required equation, as well as t=1 and every larger natural value.",
+      "quantifiers": "Every integer n with n ≥ 20 corresponds to precisely one natural t = n - 20, and every natural t supplies one such integer.",
+      "scope_and_credit": "The strict bound n > 19 is Hardin’s. TrureTuring’s result covers the full range and independently includes the first registered index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index 20, lag eighteen is index two. The source gives no claim at index 19 and no claim of minimal recurrence order.",
+      "clause": "signed-eighteen-lag-recurrence",
+      "conclusion": "The signs and coefficients at every lag match OEIS and the rendered display, starting with plus 36 at lag one and ending with minus 25 at lag eighteen.",
+      "definitions": "The left-side integer cast fixes the type of the equality. The earlier counts also enter as integers, so negative contributions use integer subtraction.",
+      "dependencies": "The target uses only the literal count and Mathlib integer arithmetic. The pinned TrureTuring theorem with its matching count supplies the positive proof direction.",
+      "hypotheses": "The symbol a is the defined width-six canonical one-defect count and every lag index is in its positive-index domain.",
+      "nonvacuity": "All terms in each equation are actual finite counts. The statement has no conditional antecedent and the first equation is required at t=0.",
+      "quantifiers": "At each admissible index, the target equates the single current count to the same ordered sum of all eighteen displayed earlier counts.",
+      "scope_and_credit": "The empirical coefficients and cutoff are Hardin’s 2013 OEIS contribution. The all-index positive proof is credited to TrureTuring at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36533514b2af6d77ada8ce799135b0b25a85157b59ba6603b31994c85e20ddab",
+  "repository": "lean4human/L4H-20261210-122557-FBAC-hardin-a229532-width-six-one-defect-recurrence",
+  "reviewer_operation": "site-review-3J9vuNnVIhUyc_QeQvHXHH2OV_M-Ko0LTcm44glR3OA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A229532 FORMULA section contains one empirical recurrence, the NAME specifies one literal count and OFFSET specifies positive starting indices. The frozen README and Target cover the palette and rectangle, all three open bond directions, the monochromatic-defect rule, exact budget, canonical order, index threshold and every signed coefficient. The accepted Chinese translation states the same obligations. DATA and EXAMPLE illustrate the count. Other entries and the archive’s recurrence-minimality question are separate from these obligations.",
+  "source_digest": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37",
+  "target_id": "proposition"
+}

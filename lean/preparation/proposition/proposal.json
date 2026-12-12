@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, use cells $(i,j)$ with $0\\le i<n$ and $0\\le j<6$ and the palette $\\{0,1,2\\}$.",
+      "id": "array-domain",
+      "lean_fragment": "(Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds join $(i,j)$ to $(i,j+1)$, $(i,j)$ to $(i+1,j+1)$, and $(i,j+1)$ to $(i+1,j)$ whenever both cells exist. All boundaries are open and the bond list contains only these three types.",
+      "id": "open-horizontal-and-crossed-diagonal-bonds",
+      "lean_fragment": "def Hardin229532.horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\ndef Hardin229532.antidiagonal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.succ, j.castSucc)\n\ndef Hardin229532.between : Finset (Fin 6 × Fin 6) :=\n  Hardin229532.antidiagonal ∪ Hardin229532.antidiagonal.image Prod.swap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is a defect if its two colours agree.",
+      "id": "monochromatic-defect",
+      "lean_fragment": "(E.filter fun e => r e.1 = t e.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the row-major canonical colourings of the $n\\times 6$ strip described below with exactly one defect.",
+      "id": "exactly-one-and-literal-count",
+      "lean_fragment": "Hardin229532.defects Hardin229532.horizontal Hardin229532.between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order (first by $i$, then by $j$), every colour smaller than the colour of a cell must occur at an earlier cell.",
+      "id": "canonical-row-major-order",
+      "lean_fragment": "∀ i b, b < P i → ∃ j, j < i ∧ P j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Hardin’s empirical recurrence hold in $\\mathbb{Z}$ for every integer $n\\ge 20$?",
+      "id": "all-admissible-indices",
+      "lean_fragment": "∀ t : ℕ,\n    (Hardin229532.count (t + 20) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n) &= 36a(n-1) -436a(n-2) +1854a(n-3) +340a(n-4) \\\\\n&\\quad -19128a(n-5) +23849a(n-6) +56184a(n-7) -108224a(n-8) \\\\\n&\\quad -40816a(n-9) +160400a(n-10) -34136a(n-11) -83203a(n-12) \\\\\n&\\quad +42628a(n-13) +6468a(n-14) -6334a(n-15) +204a(n-16) \\\\\n&\\quad +240a(n-17) -25a(n-18).\n\\end{aligned}\n$$",
+      "id": "signed-eighteen-lag-recurrence",
+      "lean_fragment": "  ∀ t : ℕ,\n    (Hardin229532.count (t + 20) : ℤ) =\n      36 * Hardin229532.count (t + 19) - 436 * Hardin229532.count (t + 18)\n      + 1854 * Hardin229532.count (t + 17) + 340 * Hardin229532.count (t + 16)\n      - 19128 * Hardin229532.count (t + 15) + 23849 * Hardin229532.count (t + 14)\n      + 56184 * Hardin229532.count (t + 13) - 108224 * Hardin229532.count (t + 12)\n      - 40816 * Hardin229532.count (t + 11) + 160400 * Hardin229532.count (t + 10)\n      - 34136 * Hardin229532.count (t + 9) - 83203 * Hardin229532.count (t + 8)\n      + 42628 * Hardin229532.count (t + 7) + 6468 * Hardin229532.count (t + 6)\n      - 6334 * Hardin229532.count (t + 5) + 204 * Hardin229532.count (t + 4)\n      + 240 * Hardin229532.count (t + 3) - 25 * Hardin229532.count (t + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af536e095487cd0669493ea594e484916bc1aeca",
+  "reading": {
+    "en": {
+      "contribution": "The target states Hardin’s entire empirical recurrence for the literal finite count as a signed integer equality at every index from twenty onward.",
+      "credit": "R. H. Hardin supplied the empirical recurrence in OEIS A229532 on 25 September 2013. The all-index proof is credited to TrureTuring’s fixed HardinA229532Strip.result.",
+      "motivation": "For a fixed width of six, a recurrence allows the exact count of row-major canonical one-defect colourings to be computed from a fixed number of earlier counts.",
+      "statement": "Let $a(n)$ count the row-major canonical colourings of the $n\\times 6$ strip described below with exactly one defect. Does Hardin’s empirical recurrence hold in $\\mathbb{Z}$ for every integer $n\\ge 20$?\n\n$$\n\\begin{aligned}\na(n) &= 36a(n-1) -436a(n-2) +1854a(n-3) +340a(n-4) \\\\\n&\\quad -19128a(n-5) +23849a(n-6) +56184a(n-7) -108224a(n-8) \\\\\n&\\quad -40816a(n-9) +160400a(n-10) -34136a(n-11) -83203a(n-12) \\\\\n&\\quad +42628a(n-13) +6468a(n-14) -6334a(n-15) +204a(n-16) \\\\\n&\\quad +240a(n-17) -25a(n-18).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A229532 recurrence for width-six three-colourings with one defect"
+    },
+    "zh": {
+      "contribution": "目标把 Hardin 的经验递推式表述为实际有限计数之间的整数等式，覆盖从二十开始的全部下标并保留十八项的系数和符号。",
+      "credit": "R. H. Hardin 于 2013 年 9 月 25 日在 OEIS A229532 给出经验公式。涵盖全部下标的证明归于固定版本中的 TrureTuring 定理 HardinA229532Strip.result。",
+      "motivation": "条带宽度固定为六时，递推式允许用固定数量的先前项计算恰有一个缺陷且按行优先引入颜色的着色数。",
+      "statement": "令 $a(n)$ 为下述 $n\\times 6$ 条带中恰有一个缺陷且满足按行优先规范的着色数。Hardin 给出的经验递推式是否对每个整数 $n\\ge 20$ 都在 $\\mathbb{Z}$ 中成立？\n\n$$\n\\begin{aligned}\na(n) &= 36a(n-1) -436a(n-2) +1854a(n-3) +340a(n-4) \\\\\n&\\quad -19128a(n-5) +23849a(n-6) +56184a(n-7) -108224a(n-8) \\\\\n&\\quad -40816a(n-9) +160400a(n-10) -34136a(n-11) -83203a(n-12) \\\\\n&\\quad +42628a(n-13) +6468a(n-14) -6334a(n-15) +204a(n-16) \\\\\n&\\quad +240a(n-17) -25a(n-18).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229532 递推式：宽度为六的单缺陷三着色"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122557-FBAC-hardin-a229532-width-six-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first recurrence case is t=0 at index twenty. Its earlier arguments are nineteen through two. Fin 5 and successive row pairs implement the two open coordinate boundaries.",
+    "correspondence": {
+      "conclusion": "The proposition asserts the signed equality of the current integer-cast count to the sum of the eighteen earlier counts with Hardin’s coefficients.",
+      "correspondence": "The target builds the finite bond sets and count directly, orders the cells by the lifted row-major index and writes n as t+20 for every natural t.",
+      "definitions": "The domain is an n-by-six array over three values with open horizontal and crossed-diagonal bonds, equality of endpoint colours as defect, and row-major ordered introduction of colours.",
+      "hypotheses": "The index is at least twenty and the literal counts in the formula are defined using exactly one defect and the canonical order. There are no further conditions.",
+      "reviewer": "site-review-3J9vuNnVIhUyc_QeQvHXHH2OV_M-Ko0LTcm44glR3OA",
+      "scope": "The review covers the cited width-six, exactly-one-defect formula only. Recurrence minimality, other widths, other budgets and related generating functions are outside this target.",
+      "source_statement": "The frozen README transcribes the A229532 NAME definition and poses the single empirical FORMULA identity as a positive proposition at every index n > 19. OFFSET starts the sequence at one."
+    },
+    "dependencies": "The target imports Mathlib. The archival proof is separately credited and cited. The comparison of the frozen target and pinned result is textual, with elaboration and verification assigned to the service and repository CI.",
+    "domains": "Rows and columns are finite index types, not cyclic coordinates. Colours are finite palette values. The recurrence variable is natural after the shift, and arithmetic in the equality is over integers.",
+    "nonvacuity": "The frozen equality has a nonempty domain of recurrence indices and no conditional hypothesis. Qualifying arrays also exist in-range, for example column-parity colourings with the first two cells adjusted as specified in the exact-count audit.",
+    "preparer": "site-publication-af536e095487cd0669493ea594e484916bc1aeca",
+    "reviewer": "site-review-3J9vuNnVIhUyc_QeQvHXHH2OV_M-Ko0LTcm44glR3OA",
+    "source_sha256": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37",
+    "target_digest": "7f7633f6e836b6ab4a85342b404435ba2808ee2f5c485d71b11a6fc6ea3faf9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229532, FORMULA (%F), the “Empirical” recurrence for n > 19. NAME (%N) defines the count and OFFSET (%O) is 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry gives the recurrence as empirical. TrureTuring establishes it at every registered index in the cited Lean theorem.",
+    "revision": "af536e095487cd0669493ea594e484916bc1aeca",
+    "sha256": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37"
+  },
+  "source_digest": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37",
+  "sources": {
+    "README.md": {
+      "sha256": "a6c4c53f3f0276337086c06276ea8ded435ffda5f3ba8bf954a651d2b6565e37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Hardin229532.horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\ndef Hardin229532.antidiagonal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.succ, j.castSucc)\n\ndef Hardin229532.between : Finset (Fin 6 × Fin 6) :=\n  Hardin229532.antidiagonal ∪ Hardin229532.antidiagonal.image Prod.swap\n\nabbrev Hardin229532.Row (q k : ℕ) := Fin k → Fin q\n\ndef Hardin229532.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin229532.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef Hardin229532.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229532.Row q k → List (Hardin229532.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    Hardin229532.bondDefects V r t + Hardin229532.bondDefects H t t +\n      Hardin229532.tailDefects H V t ts\n\ndef Hardin229532.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229532.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => Hardin229532.bondDefects H r r + Hardin229532.tailDefects H V r rs\n\n/-- Every smaller colour appears at an earlier cell. -/\ndef Hardin229532.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count row-major canonical arrays with exactly one monochromatic bond. -/\ndef Hardin229532.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 6 → Fin 3 =>\n    @Hardin229532.Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229532.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>\n    Hardin229532.defects Hardin229532.horizontal Hardin229532.between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧\n    (@Hardin229532.Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The signed recurrence of A229532 at every index of the form t + 20. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229532.count (t + 20) : ℤ) =\n      36 * Hardin229532.count (t + 19) - 436 * Hardin229532.count (t + 18)\n      + 1854 * Hardin229532.count (t + 17) + 340 * Hardin229532.count (t + 16)\n      - 19128 * Hardin229532.count (t + 15) + 23849 * Hardin229532.count (t + 14)\n      + 56184 * Hardin229532.count (t + 13) - 108224 * Hardin229532.count (t + 12)\n      - 40816 * Hardin229532.count (t + 11) + 160400 * Hardin229532.count (t + 10)\n      - 34136 * Hardin229532.count (t + 9) - 83203 * Hardin229532.count (t + 8)\n      + 42628 * Hardin229532.count (t + 7) + 6468 * Hardin229532.count (t + 6)\n      - 6334 * Hardin229532.count (t + 5) + 204 * Hardin229532.count (t + 4)\n      + 240 * Hardin229532.count (t + 3) - 25 * Hardin229532.count (t + 2)\n",
+    "state": "preparing",
+    "target_digest": "7f7633f6e836b6ab4a85342b404435ba2808ee2f5c485d71b11a6fc6ea3faf9e"
+  },
+  "target_id": "proposition"
+}
