@@ -4,10 +4,17 @@ import D5.S3.StatisticalMechanics.Potts.StripDefects.DefectTransfer
 import D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233172DiagonalStrip
 import D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233177Canonical
 import HardinA229532Split.Top
-import HardinA229532Split.ProperA
-import HardinA229532Split.ProperB
-import HardinA229532Split.DefectA
-import HardinA229532Split.DefectB
+import HardinA229532Split.Proper1
+import HardinA229532Split.Proper2
+import HardinA229532Split.Proper3
+import HardinA229532Split.Proper4
+import HardinA229532Split.Proper5
+import HardinA229532Split.Defect1
+import HardinA229532Split.Defect2
+import HardinA229532Split.Defect3
+import HardinA229532Split.Defect4
+import HardinA229532Split.Defect5
+import HardinA229532Split.Defect6
 
 /-! Transfer counts into every target class.
 

@@ -6,7 +6,7 @@ import D5.S3.Combinatorics.TraceAvoidingArrays.HardinThinGraphTransport
 import D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233172DiagonalStrip
 import HardinA229532Split.Raw
 import HardinA229532Split.Canon
-import HardinA229532Split.DefectB
+import HardinA229532Split.Defect6
 
 /-! Transfer counts into the top target classes 0 to 9.
 
